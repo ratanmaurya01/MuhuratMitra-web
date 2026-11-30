@@ -2,7 +2,11 @@
 import "./globals.css";
 import { Suspense } from "react";
 import Navbar from "@/components/Navbar";
-import { Fraunces, DM_Sans, Noto_Sans_Devanagari } from "next/font/google";
+import {
+  Fraunces,
+  DM_Sans,
+  Noto_Sans_Devanagari,
+} from "next/font/google";
 import Providers from "./providers";
 
 const fraunces = Fraunces({
@@ -23,7 +27,6 @@ const notoSans = Noto_Sans_Devanagari({
   display: "swap",
 });
 
-
 export const metadata = {
   title: {
     default: "MuhuratMitra",
@@ -39,11 +42,11 @@ export default function RootLayout({ children }) {
     <html lang="hi">
       <body
         className={`
-    ${fraunces.variable}
-    ${dmSans.variable}
-    ${notoSans.variable}
-    min-h-screen bg-background text-foreground antialiased
-  `}
+          ${fraunces.variable}
+          ${dmSans.variable}
+          ${notoSans.variable}
+          min-h-screen bg-background text-foreground antialiased
+        `}
       >
         <Providers>
           <Suspense
@@ -53,7 +56,16 @@ export default function RootLayout({ children }) {
           >
             <Navbar />
           </Suspense>
-          <main className="w-full">{children}</main>
+
+          <main className="w-full">
+            <Suspense
+              fallback={
+                <div className="min-h-[50vh] bg-background" />
+              }
+            >
+              {children}
+            </Suspense>
+          </main>
         </Providers>
       </body>
     </html>

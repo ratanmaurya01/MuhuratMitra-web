@@ -3,7 +3,10 @@ import { mockBookings } from "./mock/bookings";
 
 // "https://rstar.alwaysdata.net/api/v1/user/register"
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8100/api/v1";
+const BASE_URL =  "https://rstar.alwaysdata.net/api/v1" || "http://localhost:8100/api/v1";
+
+// const BASE_URL =  "http://localhost:8100/api/v1";
+
 
 export const apiCall = async ({
   endpoint,

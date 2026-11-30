@@ -74,9 +74,8 @@ function DashboardStatCard({ title, value, icon: Icon, color }) {
         <div className="rounded-2xl border border-[#ead8c7] bg-white p-4 shadow-sm sm:p-5">
             <div className="flex items-center justify-between gap-2">
                 <div
-                    className={`flex size-11 items-center justify-center rounded-xl ${
-                        colors[color] || colors.orange
-                    }`}
+                    className={`flex size-11 items-center justify-center rounded-xl ${colors[color] || colors.orange
+                        }`}
                 >
                     <Icon size={21} />
                 </div>
@@ -97,7 +96,6 @@ export default function PanditDashboardScreen() {
     const [bookings, setBookings] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
-
     const fetchDashboardData = useCallback(async () => {
         try {
             setLoading(true);
@@ -247,6 +245,22 @@ export default function PanditDashboardScreen() {
                     </button>
                 </div>
             )}
+
+{/* 
+            <AvailabilitySwitch
+                initialAvailability={user?.is_available ?? false}
+                onAvailabilityChange={(value) => {
+                    setUser((previous) => ({
+                        ...previous,
+                        is_available: value,
+                    }));
+                }}
+                onProfileFallback={async (value) => {
+                    // Connect your existing profile update service here.
+                    // Example:
+                    // await updatePanditProfile({ is_available: value });
+                }}
+            /> */}
 
             {/* Statistics */}
             <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">

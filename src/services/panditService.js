@@ -54,6 +54,15 @@ export const getPanditById = (panditId) =>
         method: "GET",
     });
 
+    
+export const updatePanditAvailability = (is_available) =>
+    apiCall({
+        endpoint: "/pandit/availability",
+        method: "PATCH",
+        data: {
+            is_available,
+        },
+    });
 
 
 

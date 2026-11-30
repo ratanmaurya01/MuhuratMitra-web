@@ -271,80 +271,6 @@ export function PaymentsPage() {
   );
 }
 
-// 3. SAVED MUHURATS
-const MUHURAT_DATA = [
-  { id: 1, name: "Griha Pravesh", date: "29 Nov 2026 (Sunday)", city: "Jaipur", time: "07:15 AM – 08:45 AM", score: "91%", type: "Muhurats" },
-  { id: 2, name: "Vehicle Purchase", date: "03 Dec 2026 (Thursday)", city: "Delhi", time: "10:15 AM – 11:45 AM", score: "84%", type: "Muhurats" },
-];
-
-export function SavedMuhuratsPage() {
-  const [filter, setFilter] = useState("All");
-  const [items, setItems] = useState(MUHURAT_DATA);
-  const [alerts, setAlerts] = useState({});
-
-  const visible = items.filter((item) => filter === "All" || item.type === filter);
-
-  return (
-    <Screen title="Saved Muhurats" subtitle="Your bookmarked auspicious dates and puja timings.">
-      <div className="mb-6 flex gap-2 overflow-x-auto pb-1">
-        {["All", "Muhurats", "Puja Dates"].map((t) => (
-          <button
-            key={t}
-            onClick={() => setFilter(t)}
-            className={`shrink-0 rounded-xl border px-5 py-3 text-sm ${
-              filter === t
-                ? "border-[#f3dfd8] bg-[#f8e7e5] text-[#843f3b]"
-                : "border-[#e6ddce] bg-white text-[#82736b]"
-            }`}
-          >
-            {t} ({t === "Puja Dates" ? 0 : items.length})
-          </button>
-        ))}
-      </div>
-
-      <h2 className="mb-4 font-display text-2xl text-[#39251d]">
-        {filter} ({visible.length})
-      </h2>
-
-      <div className="space-y-5">
-        {visible.map((m) => (
-          <Card key={m.id}>
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h3 className="font-medium text-[#39251d]">{m.name}</h3>
-                <p className="mt-1 text-sm text-[#82736b]">{m.date} · {m.city}</p>
-                <p className="mt-2 font-medium text-[#bd6439]">{m.time}</p>
-              </div>
-              <div className="flex flex-col items-end gap-3">
-                <span className="rounded-full bg-[#e0f4e8] px-3 py-1 text-sm text-[#39754d]">{m.score}</span>
-                <button
-                  onClick={() => setItems((old) => old.filter((x) => x.id !== m.id))}
-                  className="text-red-700"
-                  aria-label="Remove saved muhurat"
-                >
-                  <Trash2 size={21} />
-                </button>
-              </div>
-            </div>
-            <div className="my-5 border-t border-[#eee8dc]" />
-            <div className="flex items-center justify-between gap-3">
-              <span className="flex items-center gap-2 text-sm text-[#82736b]">
-                <Bell size={18} /> Tap to Set Alert
-              </span>
-              <button
-                onClick={() => setAlerts((old) => ({ ...old, [m.id]: !old[m.id] }))}
-                className={`relative h-10 w-[70px] rounded-full transition ${alerts[m.id] ? "bg-[#d6531d]" : "bg-[#e8e2e7]"}`}
-                aria-label="Toggle alert"
-              >
-                <span className={`absolute top-1 size-8 rounded-full bg-white shadow transition-all ${alerts[m.id] ? "left-[34px]" : "left-1"}`} />
-              </button>
-            </div>
-          </Card>
-        ))}
-      </div>
-    </Screen>
-  );
-}
 
 // 4. NOTIFICATIONS
 const NOTIFICATIONS = [
@@ -586,7 +512,7 @@ export function SettingsPage() {
   );
 }
 
-// 9. HELP & SUPPORT
+
 export function HelpPage() {
   const questions = [
     ["How can I cancel a booking?", "Open My Bookings, select the booking and check its cancellation options."],

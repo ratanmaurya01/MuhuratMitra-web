@@ -60,15 +60,27 @@ export default function LoginPage() {
   }, [loading, isAuthenticated, user, getRedirectPath, router]);
 
   const onSubmit = async (values) => {
+  
+
+     console.log("Call me")
+  
     setIsSubmitting(true);
     setLoginError("");
+
+    console.log("call me")
     try {
       const result = await login({
         email: values.email,
         password: values.password,
       });
+
+
+      console.log("LOGIN API RESPONSE:", result);
+      console.log("LOGIN DATA:", result.data);
       router.replace(result.redirectTo);
     } catch (error) {
+
+      console.log("erroe", error);
       setLoginError(
         error.message || "Invalid email or password."
       );
@@ -184,73 +196,6 @@ export default function LoginPage() {
           </p>
 
         </section>
-
-
-
-        {/* <section className="relative hidden overflow-hidden bg-primary p-12 text-primary-foreground lg:flex lg:flex-col lg:justify-between xl:p-16">
-          <div className="absolute -right-28 -top-28 size-96 rounded-full border border-white/10" />
-          <div className="absolute -bottom-40 -left-32 size-[30rem] rounded-full border border-white/10" />
-
-          <div className="relative z-10 flex items-center gap-3">
-            <div className="flex size-12 items-center justify-center rounded-xl bg-white/15">
-              <Flower2 size={27} />
-            </div>
-
-            <div>
-              <p className="text-xl font-bold tracking-tight">
-                MuhuratMitra
-              </p>
-              <p className="text-xs text-primary-foreground/70">
-                Your Spiritual Companion
-              </p>
-            </div>
-          </div>
-
-          <div className="relative z-10 max-w-lg">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm">
-              <Sparkles size={16} />
-              Discover auspicious moments
-            </div>
-
-            <h1 className="text-4xl font-bold leading-tight xl:text-5xl">
-              Bring positivity
-              <br />
-              into every
-              <br />
-              <span className="text-primary-foreground/75">
-                new beginning.
-              </span>
-            </h1>
-
-            <p className="mt-6 max-w-md text-base leading-7 text-primary-foreground/75">
-              Discover daily Panchang, find auspicious Muhurat,
-              book trusted Pandits and celebrate every special
-              occasion with confidence.
-            </p>
-
-            <div className="mt-10 grid grid-cols-2 gap-4">
-              <div className="rounded-xl border border-white/15 bg-white/10 p-4">
-                <ShieldCheck size={22} />
-                <p className="mt-3 font-semibold">Trusted Pandits</p>
-                <p className="mt-1 text-xs text-primary-foreground/70">
-                  Connect with experienced priests
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-white/15 bg-white/10 p-4">
-                <Sparkles size={22} />
-                <p className="mt-3 font-semibold">Shubh Muhurat</p>
-                <p className="mt-1 text-xs text-primary-foreground/70">
-                  Find the right time for every occasion
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <p className="relative z-10 text-xs text-primary-foreground/60">
-            © 2026 MuhuratMitra. All rights reserved.
-          </p>
-        </section> */}
 
         {/* Right Login Section */}
         <section className="flex items-center justify-center px-4 py-12 sm:px-8 lg:px-12">

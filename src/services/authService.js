@@ -5,7 +5,7 @@ export const registerUser = (data) =>
         method: "POST",
         data,
     });
-
+    
 export const loginUser = (data) =>
     apiCall({
         endpoint: "/user/login",

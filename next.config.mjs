@@ -1,3 +1,8 @@
+
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+
+initOpenNextCloudflareForDev();
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false,
@@ -6,8 +11,9 @@ const nextConfig = {
     agentFeedback: true,
   },
 
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Temporarily disabled for Cloudflare compatibility testing
+  cacheComponents: false,
+
   reactCompiler: true,
 
   turbopack: {
@@ -21,27 +27,3 @@ const nextConfig = {
 };
 
 export default nextConfig;
-
-
-
-
-// /** @type {import('next').NextConfig} */
-// const nextConfig = {
-//   /* config options here */
-//   experimental: {
-//     agentFeedback: true,
-//   },
-//   cacheComponents: true,
-//   partialPrefetching: true,
-//   reactCompiler: true,
-//   turbopack: {
-//     rules: {
-//       "*.css": {
-//         loaders: ["@tailwindcss/turbopack"],
-//         as: "*.css",
-//       },
-//     },
-//   },
-// };
-
-// export default nextConfig;

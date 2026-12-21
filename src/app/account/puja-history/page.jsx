@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
     Search,
     CalendarDays,
@@ -169,22 +169,42 @@ export default function PujaHistoryPage() {
         fetchPujaHistory();
     }, []);
 
-    const fetchPujaHistory = async () => {
+
+
+
+    const fetchPujaHistory = useCallback(async () => {
         try {
             setLoading(true);
             setError("");
+
             const response = await getDevoteeBookings("puja");
-            const allBookings = Array.isArray(response) ? response : [];
+
+            console.log("API RESPONSE:", response);
+            console.log("IS ARRAY:", Array.isArray(response));
+
+            // Normalize API response
+            const allBookings = Array.isArray(response)
+                ? response
+                : Array.isArray(response?.bookings)
+                    ? response.bookings
+                    : Array.isArray(response?.data)
+                        ? response.data
+                        : [];
+
+            console.log("FINAL BOOKINGS:", allBookings);
+            console.log("TOTAL BOOKINGS:", allBookings.length);
+
             setBookings(allBookings);
 
         } catch (err) {
             console.error("Puja history error:", err);
-            setError("Unable to load puja history. Please try again.");
+            setError(err.message || "Unable to load puja history.");
+            setBookings([]);
         } finally {
             setLoading(false);
         }
-    };
-
+    }, []);
+    
     const filteredPujas = useMemo(() => {
         return bookings.filter((puja) => {
             const matchesFilter =
@@ -318,7 +338,7 @@ export default function PujaHistoryPage() {
                 <div className="rounded-2xl border border-red-200 bg-white p-8 text-center">
                     <p className="text-sm text-red-600">{error}</p>
                     <button
-                        onClick={fetchBookings}
+                        onClick={fetchPujaHistory}
                         className="mt-4 text-sm font-medium text-[#bd6439]"
                     >
                         Try Again

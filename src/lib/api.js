@@ -3,7 +3,7 @@ import { mockBookings } from "./mock/bookings";
 
 // "https://rstar.alwaysdata.net/api/v1/user/register"
 
-const BASE_URL =  "https://rstar.alwaysdata.net/api/v1" || "http://localhost:8100/api/v1";
+const BASE_URL =  "https://rstar.alwaysdata.net/api/v1";
 
 // const BASE_URL =  "http://localhost:8100/api/v1";
 
@@ -26,9 +26,13 @@ export const apiCall = async ({
     });
 
     const result = await response.json();
+
     if (!response.ok || result.success === false) {
       throw new Error(result.message || "Something went wrong");
     }
+
+
+    console.log("resp",result);
 
     return result;
   } catch (error) {
@@ -36,6 +40,37 @@ export const apiCall = async ({
     throw error;
   }
 };
+
+
+
+// export const apiCall = async ({
+//   endpoint,
+//   method = "GET",
+//   data = null,
+//   headers = {},
+// }) => {
+//   try {
+//     const response = await fetch(`${BASE_URL}${endpoint}`, {
+//       method,
+//       headers: {
+//         "Content-Type": "application/json",
+//         ...headers,
+//       },
+//       credentials: "include",
+//       ...(data && { body: JSON.stringify(data) }),
+//     });
+
+//     const result = await response.json();
+//     if (!response.ok || result.success === false) {
+//       throw new Error(result.message || "Something went wrong");
+//     }
+
+//     return result;
+//   } catch (error) {
+//     console.error("API Error:", error);
+//     throw error;
+//   }
+// };
 
 
 const delay = (ms = 300) =>

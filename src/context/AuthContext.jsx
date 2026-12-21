@@ -41,11 +41,9 @@ const getRedirectPath = (user) => {
   if (user?.status === USER_STATUS.PENDING) {
     return "/pandit/pending-approval";
   }
-
   if (user?.status !== USER_STATUS.ACTIVE) {
     return "/login";
   }
-
   switch (user?.role) {
     case USER_ROLES.ADMIN:
       return "/admin/dashboard";
@@ -56,6 +54,8 @@ const getRedirectPath = (user) => {
   }
 };
 
+
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -65,10 +65,8 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     try {
       const savedUser = localStorage.getItem(STORAGE_KEY);
-
       if (savedUser) {
         const userData = formatUser(JSON.parse(savedUser));
-
         if (
           [USER_STATUS.ACTIVE, USER_STATUS.PENDING].includes(
             userData.status
@@ -109,7 +107,6 @@ export const AuthProvider = ({ children }) => {
       redirectTo: getRedirectPath(userData),
     };
   };
-
   // Login
   const login = async (values) => {
     const result = await loginUserAPI({
@@ -117,31 +114,24 @@ export const AuthProvider = ({ children }) => {
       password: values.password,
     });
 
+    console.log("LOGIN API RESPONSE:", result);
+    console.log("LOGIN DATA:", result.data);
+
     if (!result.success) {
       throw new Error(result.message);
     }
-
     const userData = formatUser(result.data.user);
-
     if (userData.status === USER_STATUS.BLOCKED) {
       throw new Error("Your account has been blocked.");
     }
-
     if (userData.status === USER_STATUS.REJECTED) {
       throw new Error("Your Pandit application was rejected.");
     }
-
-    if (
-      ![USER_STATUS.ACTIVE, USER_STATUS.PENDING].includes(
-        userData.status
-      )
-    ) {
+    if (![USER_STATUS.ACTIVE, USER_STATUS.PENDING].includes(userData.status)) {
       throw new Error("Your account is not active.");
     }
-
     // Save user in localStorage
     localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
-
     setUser(userData);
     setIsLoggedIn(true);
 
@@ -158,6 +148,7 @@ export const AuthProvider = ({ children }) => {
     } catch (error) {
       console.error("Logout API Error:", error);
     } finally {
+      localStorage.removeItem("muhuratmitra_token");
       localStorage.removeItem(STORAGE_KEY);
       setUser(null);
       setIsLoggedIn(false);

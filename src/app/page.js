@@ -23,21 +23,51 @@ export default async function HomePage() {
 
 
 
-  return (
+      return (
+  <>
     <main className="min-h-screen bg-[#FFFCF5] text-[#3F211B]">
       <div className="mx-auto w-full max-w-[1440px] space-y-10 px-4 py-5 sm:space-y-12 sm:px-6 sm:py-8 lg:px-10">
-        <WelcomeHero citySelect={<CitySelect initialCity={panchang?.city || "Jaipur"} />} />
+
+        <WelcomeHero
+          citySelect={
+            <CitySelect initialCity={panchang?.city || "Jaipur"} />
+          }
+        />
+
         <QuickActions />
         <PanchangSection panchang={panchang} festivals={festivals} />
         <UpcomingVrats />
         <HoroscopeSection />
         <UpcomingEvents />
-        <FloatingChat />
+
         <p className="pb-5 text-center text-xs leading-6 text-[#92766A] sm:text-sm">
           पंचांग और शुभ समय स्थान एवं परंपरा के अनुसार अलग-अलग हो सकते हैं।
           महत्वपूर्ण धार्मिक निर्णय से पहले स्थानीय पंचांग से पुष्टि करें।
         </p>
+
       </div>
     </main>
-  );
+
+    <FloatingChat />
+  </>
+);
+
+
+  // return (
+  //   <main className="min-h-screen bg-[#FFFCF5] text-[#3F211B]">
+  //     <div className="mx-auto w-full max-w-[1440px] space-y-10 px-4 py-5 sm:space-y-12 sm:px-6 sm:py-8 lg:px-10">
+  //       <WelcomeHero citySelect={<CitySelect initialCity={panchang?.city || "Jaipur"} />} />
+  //       <QuickActions />
+  //       <PanchangSection panchang={panchang} festivals={festivals} />
+  //       <UpcomingVrats />
+  //       <HoroscopeSection />
+  //       <UpcomingEvents />
+  //       <FloatingChat />
+  //       <p className="pb-5 text-center text-xs leading-6 text-[#92766A] sm:text-sm">
+  //         पंचांग और शुभ समय स्थान एवं परंपरा के अनुसार अलग-अलग हो सकते हैं।
+  //         महत्वपूर्ण धार्मिक निर्णय से पहले स्थानीय पंचांग से पुष्टि करें।
+  //       </p>
+  //     </div>
+  //   </main>
+  // );
 }

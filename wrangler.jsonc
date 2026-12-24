@@ -1,4 +1,3 @@
-
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "main": ".open-next/worker.js",
@@ -22,7 +21,6 @@
     "binding": "IMAGES"
   }
 }
-
 
 // {
 // 	"$schema": "node_modules/wrangler/config-schema.json",

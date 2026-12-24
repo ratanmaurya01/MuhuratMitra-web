@@ -6,11 +6,9 @@ initOpenNextCloudflareForDev();
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false,
-
   experimental: {
     agentFeedback: true,
   },
-
   // Temporarily disabled for Cloudflare compatibility testing
   cacheComponents: false,
 

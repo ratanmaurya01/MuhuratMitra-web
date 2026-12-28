@@ -63,27 +63,34 @@ export const AuthProvider = ({ children }) => {
 
   // Restore session from localStorage
   useEffect(() => {
-    try {
-      const savedUser = localStorage.getItem(STORAGE_KEY);
-      if (savedUser) {
-        const userData = formatUser(JSON.parse(savedUser));
-        if (
-          [USER_STATUS.ACTIVE, USER_STATUS.PENDING].includes(
-            userData.status
-          )
-        ) {
-          setUser(userData);
-          setIsLoggedIn(true);
-        } else {
-          localStorage.removeItem(STORAGE_KEY);
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      try {
+        const savedUser = localStorage.getItem(STORAGE_KEY);
+        if (savedUser) {
+          const userData = formatUser(JSON.parse(savedUser));
+          if (
+            [USER_STATUS.ACTIVE, USER_STATUS.PENDING].includes(
+              userData.status
+            )
+          ) {
+            setUser(userData);
+            setIsLoggedIn(true);
+          } else {
+            localStorage.removeItem(STORAGE_KEY);
+          }
         }
+      } catch (error) {
+        console.error("Local Auth Restore Error:", error);
+        localStorage.removeItem(STORAGE_KEY);
+      } finally {
+        setLoading(false);
       }
-    } catch (error) {
-      console.error("Local Auth Restore Error:", error);
-      localStorage.removeItem(STORAGE_KEY);
-    } finally {
-      setLoading(false);
-    }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   // Register
@@ -113,9 +120,6 @@ export const AuthProvider = ({ children }) => {
       email: values.email.trim().toLowerCase(),
       password: values.password,
     });
-
-    console.log("LOGIN API RESPONSE:", result);
-    console.log("LOGIN DATA:", result.data);
 
     if (!result.success) {
       throw new Error(result.message);

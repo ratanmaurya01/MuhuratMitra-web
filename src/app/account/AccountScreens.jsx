@@ -430,8 +430,8 @@ export function FamilyPage() {
         <ul className="mt-5 space-y-4 text-sm leading-6 text-[#39251d]">
           <li>🟠 Kartik Purnima (24 Nov) — Family Satyanarayan Katha & Deep Daan</li>
           <li>🟠 Makara Sankranti (14 Jan) — Surya Arghya & Til-Gud Daan</li>
-          <li>🟠 Vasant Panchami (Feb) — Saraswati Puja for children's studies</li>
-          <li>🟠 Shravan Somvaar — Rudrabhishek for parents' health & longevity</li>
+          <li>🟠 Vasant Panchami (Feb) — Saraswati Puja for children&apos;s studies</li>
+          <li>🟠 Shravan Somvaar — Rudrabhishek for parents&apos; health & longevity</li>
         </ul>
         <Link
           href="/pujas"

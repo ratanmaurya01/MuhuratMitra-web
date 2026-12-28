@@ -3,9 +3,8 @@ import { mockBookings } from "./mock/bookings";
 
 // "https://rstar.alwaysdata.net/api/v1/user/register"
 
-const BASE_URL =  "https://rstar.alwaysdata.net/api/v1";
-
-// const BASE_URL =  "http://localhost:8100/api/v1";
+const BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL || "https://rstar.alwaysdata.net/api/v1";
 
 export const apiCall = async ({
   endpoint,
@@ -29,9 +28,6 @@ export const apiCall = async ({
     if (!response.ok || result.success === false) {
       throw new Error(result.message || "Something went wrong");
     }
-
-
-    console.log("resp",result);
 
     return result;
   } catch (error) {

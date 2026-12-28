@@ -88,7 +88,7 @@ export default function PanchangSection({
       {/* Section Header */}
       <div className="flex items-center justify-between gap-3">
         <h2 className="font-display text-2xl font-semibold sm:text-3xl">
-          Today's Panchang
+          Today&apos;s Panchang
         </h2>
 
         <Link

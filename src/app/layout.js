@@ -28,13 +28,43 @@ const notoSans = Noto_Sans_Devanagari({
 });
 
 export const metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://muhuratmitra.com"
+  ),
   title: {
-    default: "MuhuratMitra",
+    default: "MuhuratMitra — Daily Panchang, Muhurat & Pandit Booking",
     template: "%s | MuhuratMitra",
   },
   description:
-    "Discover daily Panchang, auspicious Muhurat, pujas and trusted Pandits with MuhuratMitra.",
+    "Discover daily Panchang, auspicious Muhurat, Hindu festivals, pujas, and trusted Pandits with MuhuratMitra.",
   applicationName: "MuhuratMitra",
+  keywords: [
+    "MuhuratMitra",
+    "Panchang",
+    "Shubh Muhurat",
+    "Book Pandit",
+    "Hindu Festivals",
+    "Vrat",
+    "Puja Booking",
+    "Vedic Astrology",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: "MuhuratMitra",
+    title: "MuhuratMitra — Daily Panchang, Muhurat & Pandit Booking",
+    description:
+      "Discover daily Panchang, auspicious Muhurat, Hindu festivals, pujas, and trusted Pandits with MuhuratMitra.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MuhuratMitra — Daily Panchang, Muhurat & Pandit Booking",
+    description:
+      "Discover daily Panchang, auspicious Muhurat, Hindu festivals, pujas, and trusted Pandits with MuhuratMitra.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }) {

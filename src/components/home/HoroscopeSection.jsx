@@ -41,7 +41,7 @@ export default function HoroscopeSection() {
       {/* Section Heading */}
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-lg font-semibold text-[#38251f] sm:text-xl">
-          Today's Vedic Horoscope
+          Today&apos;s Vedic Horoscope
         </h2>
 
         <Link
@@ -71,7 +71,7 @@ export default function HoroscopeSection() {
               </p>
 
               <p className="text-xs text-[#80665B]">
-                View Today's Horoscope
+                View Today&apos;s Horoscope
               </p>
             </div>
           </div>
@@ -111,7 +111,7 @@ export default function HoroscopeSection() {
             </p>
 
             <p className="mt-1 text-xs leading-5 text-[#80695D]">
-              Today's career and financial horoscope for {selectedRashi} will be available soon.
+              Today&apos;s career and financial horoscope for {selectedRashi} will be available soon.
             </p>
           </div>
 

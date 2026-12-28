@@ -23,7 +23,6 @@ export const getDevoteeBookings = async (bookingType = "") => {
         endpoint: `/bookings/my-bookings${query}`,
         method: "GET",
     });
-
     return response?.data || null;
 };
 

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -124,21 +123,21 @@ export default function FloatingChat() {
     setMessages([INITIAL_MESSAGE]);
     setMessage("");
   };
-  
+
+
   return (
-    <div className="fixed bottom-5 right-5 z-[9999] flex flex-col items-end">
+    <div className="fixed bottom-2 right-5 z-[9999] flex flex-col items-end">
       {/* Chat Window */}
       {isOpen && (
-        <div className="mb-4 flex h-[min(580px,calc(100dvh-110px))] w-[calc(100vw-32px)] max-w-[390px] flex-col overflow-hidden rounded-2xl border border-[#EADCC8] bg-white shadow-2xl animate-in fade-in slide-in-from-bottom-3 duration-200">
-
+        <div className=" flex h-[min(580px,calc(100dvh-110px))] w-[calc(100vw-32px)] max-w-[320px]
+         flex-col overflow-hidden rounded-2xl border border-[#EADCC8]
+          bg-white shadow-2xl animate-in fade-in slide-in-from-bottom-3 duration-200">
           {/* Header */}
           <div className="flex shrink-0 items-center justify-between bg-[#632D22] px-4 py-4 text-white">
-
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-xl">
                 ✨
               </div>
-
               <div>
                 <h3 className="font-semibold">
                   MuhuratMitra AI
@@ -150,7 +149,6 @@ export default function FloatingChat() {
                 </div>
               </div>
             </div>
-
 
             <div className="flex items-center gap-3">
               <button
@@ -282,7 +280,9 @@ export default function FloatingChat() {
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={isOpen ? "Close AI chat" : "Open AI chat"}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#632D22] text-2xl text-white shadow-xl ring-4 ring-[#632D22]/10 transition duration-200 hover:scale-105 hover:bg-[#80402F] active:scale-95"
+        className="flex h-10 w-10 items-center justify-center rounded-full bg-[#632D22] 
+        text-2xl text-white shadow-xl ring-4 ring-[#632D22]/10 transition 
+        duration-200 hover:scale-105 hover:bg-[#80402F] active:scale-95"
       >
         {isOpen ? "×" : "✦"}
       </button>

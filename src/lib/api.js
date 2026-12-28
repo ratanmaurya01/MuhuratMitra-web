@@ -29,10 +29,7 @@ export const apiCall = async ({
     if (!response.ok || result.success === false) {
       throw new Error(result.message || "Something went wrong");
     }
-
-
     console.log("resp",result);
-
     return result;
   } catch (error) {
     console.error("API Error:", error);

@@ -47,7 +47,6 @@ function FamilyPage() {
     try {
       setError("");
       const response = await getFamily();
-
       setFamily(Array.isArray(response) ? response : []);
     } catch (err) {
       console.error("Family Fetch Error:", err);

@@ -14,6 +14,7 @@ import {
   LogOut,
   LayoutDashboard,
   ChevronDown,
+  Gift,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
@@ -24,6 +25,7 @@ const NAV_ITEMS = [
   { name: "Muhurat", href: "/muhurat", icon: Users },
   { name: "Pujas", href: "/pujas", icon: Flower2 },
   { name: "Pandits", href: "/pandits", icon: Users },
+  { name: "Refer & Earn", href: "/refer-earn", icon: Gift },
 ];
 
 function isActiveRoute(pathname, href) {
@@ -123,11 +125,10 @@ export default function Navbar() {
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex items-center gap-2 text-sm font-medium transition-colors ${
-                  active
+                className={`flex items-center gap-2 text-sm font-medium transition-colors ${active
                     ? "text-primary"
                     : "text-muted-foreground hover:text-primary"
-                }`}
+                  }`}
               >
                 <Icon size={17} aria-hidden="true" />
                 {name}
@@ -175,9 +176,8 @@ export default function Navbar() {
 
                 <ChevronDown
                   size={16}
-                  className={`transition-transform ${
-                    profileOpen ? "rotate-180" : ""
-                  }`}
+                  className={`transition-transform ${profileOpen ? "rotate-180" : ""
+                    }`}
                 />
               </button>
 
@@ -260,11 +260,10 @@ export default function Navbar() {
                   href={href}
                   onClick={closeMenus}
                   aria-current={active ? "page" : undefined}
-                  className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
-                    active
+                  className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${active
                       ? "bg-saffron-light text-primary"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                  }`}
+                    }`}
                 >
                   <Icon size={19} aria-hidden="true" />
                   {name}

@@ -30,12 +30,21 @@ export const USER_STATUS = {
 
 const STORAGE_KEY = "muhuratmitra_user";
 
+// const formatUser = (user) => ({
+//   ...user,
+//   phone: user.mobile || user.phone,
+//   role: user.role?.toUpperCase(),
+//   status: user.status?.toUpperCase(),
+// });
+
 const formatUser = (user) => ({
-  ...user,
-  phone: user.mobile || user.phone,
-  role: user.role?.toUpperCase(),
-  status: user.status?.toUpperCase(),
+    ...user,
+    phone: user.mobile || user.phone,
+    referralCode: user.referral_code || user.referralCode,
+    role: user.role?.toUpperCase(),
+    status: user.status?.toUpperCase(),
 });
+
 
 const getRedirectPath = (user) => {
   if (user?.status === USER_STATUS.PENDING) {

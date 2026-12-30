@@ -54,32 +54,28 @@ export default function LoginPage() {
   });
 
   useEffect(() => {
-    if (!loading && isAuthenticated) {
-      router.replace(getRedirectPath(user));
-    }
-  }, [loading, isAuthenticated, user, getRedirectPath, router]);
+  if (!loading && isAuthenticated) {
+    const returnPath = getReturnPath();
+    router.replace(returnPath || getRedirectPath(user));
+  }
+}, [loading, isAuthenticated, user, getRedirectPath, router]);
+
 
   const onSubmit = async (values) => {
-  
-
-     console.log("Call me")
-  
     setIsSubmitting(true);
     setLoginError("");
-
-    console.log("call me")
     try {
       const result = await login({
         email: values.email,
         password: values.password,
       });
-
-
       console.log("LOGIN API RESPONSE:", result);
       console.log("LOGIN DATA:", result.data);
-      router.replace(result.redirectTo);
+      
+      //router.replace(result.redirectTo);
+      const returnPath = getReturnPath();
+      router.replace(returnPath || result.redirectTo);
     } catch (error) {
-
       console.log("erroe", error);
       setLoginError(
         error.message || "Invalid email or password."
@@ -87,6 +83,22 @@ export default function LoginPage() {
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const getReturnPath = () => {
+    const params = new URLSearchParams(window.location.search);
+    const redirect = params.get("redirect");
+
+    // Only allow internal application paths
+    if (
+      redirect &&
+      redirect.startsWith("/") &&
+      !redirect.startsWith("//")
+    ) {
+      return redirect;
+    }
+
+    return null;
   };
 
 

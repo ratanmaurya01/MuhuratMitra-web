@@ -80,6 +80,18 @@ const SIDEBAR_GROUPS = [
             },
         ],
     },
+
+     {
+        title: "REFER & EARN",
+        items: [
+            {
+                label: "Refer & Earn",
+                href: "/account/referrals",
+                icon: MapPin,
+            },
+        ],
+    },
+
     {
         title: "PREFERENCES & SUPPORT",
         items: [

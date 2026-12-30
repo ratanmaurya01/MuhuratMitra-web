@@ -1,4 +1,6 @@
+
 import { getPanchang, getFestivals } from "@/lib/api";
+
 import CitySelect from "@/components/CitySelect";
 import WelcomeHero from "@/components/home/WelcomeHero";
 import QuickActions from "@/components/home/QuickActions";
@@ -7,6 +9,7 @@ import UpcomingVrats from "@/components/home/UpcomingVrats";
 import HoroscopeSection from "@/components/home/HoroscopeSection";
 import UpcomingEvents from "@/components/home/UpcomingEvents";
 import FloatingChat from "@/components/chat/FloatingChat";
+import FirstBookingOffer from "@/components/home/FirstBookingOffer";
 
 export default async function HomePage() {
   const [panchangResult, festivalsResult] = await Promise.allSettled([
@@ -15,59 +18,49 @@ export default async function HomePage() {
   ]);
 
   const panchang =
-    panchangResult.status === "fulfilled" ? panchangResult.value : null;
+    panchangResult.status === "fulfilled"
+      ? panchangResult.value
+      : null;
+
   const festivals =
-    festivalsResult.status === "fulfilled" && Array.isArray(festivalsResult.value)
+    festivalsResult.status === "fulfilled" &&
+      Array.isArray(festivalsResult.value)
       ? festivalsResult.value.slice(0, 3)
       : [];
 
+  return (
+    <>
+      <main className="min-h-screen bg-[#FFFCF5] text-[#3F211B]">
+        <div className="mx-auto w-full max-w-[1440px] space-y-10 px-4 py-5 sm:space-y-12 sm:px-6 sm:py-8 lg:px-10">
+          <WelcomeHero
+            citySelect={
+              <CitySelect initialCity={panchang?.city || "Jaipur"} />
+            }
+          />
 
+          <FirstBookingOffer />
 
-      return (
-  <>
-    <main className="min-h-screen bg-[#FFFCF5] text-[#3F211B]">
-      <div className="mx-auto w-full max-w-[1440px] space-y-10 px-4 py-5 sm:space-y-12 sm:px-6 sm:py-8 lg:px-10">
+          <QuickActions />
 
-        <WelcomeHero
-          citySelect={
-            <CitySelect initialCity={panchang?.city || "Jaipur"} />
-          }
-        />
+          <PanchangSection
+            panchang={panchang}
+            festivals={festivals}
+          />
 
-        <QuickActions />
-        <PanchangSection panchang={panchang} festivals={festivals} />
-        <UpcomingVrats />
-        <HoroscopeSection />
-        <UpcomingEvents />
+          <UpcomingVrats />
 
-        <p className="pb-5 text-center text-xs leading-6 text-[#92766A] sm:text-sm">
-          पंचांग और शुभ समय स्थान एवं परंपरा के अनुसार अलग-अलग हो सकते हैं।
-          महत्वपूर्ण धार्मिक निर्णय से पहले स्थानीय पंचांग से पुष्टि करें।
-        </p>
+          <HoroscopeSection />
 
-      </div>
-    </main>
+          <UpcomingEvents />
 
-    <FloatingChat />
-  </>
-);
+          <p className="pb-5 text-center text-xs leading-6 text-[#92766A] sm:text-sm">
+            पंचांग और शुभ समय स्थान एवं परंपरा के अनुसार अलग-अलग हो सकते हैं।
+            महत्वपूर्ण धार्मिक निर्णय से पहले स्थानीय पंचांग से पुष्टि करें।
+          </p>
+        </div>
+      </main>
 
-
-  // return (
-  //   <main className="min-h-screen bg-[#FFFCF5] text-[#3F211B]">
-  //     <div className="mx-auto w-full max-w-[1440px] space-y-10 px-4 py-5 sm:space-y-12 sm:px-6 sm:py-8 lg:px-10">
-  //       <WelcomeHero citySelect={<CitySelect initialCity={panchang?.city || "Jaipur"} />} />
-  //       <QuickActions />
-  //       <PanchangSection panchang={panchang} festivals={festivals} />
-  //       <UpcomingVrats />
-  //       <HoroscopeSection />
-  //       <UpcomingEvents />
-  //       <FloatingChat />
-  //       <p className="pb-5 text-center text-xs leading-6 text-[#92766A] sm:text-sm">
-  //         पंचांग और शुभ समय स्थान एवं परंपरा के अनुसार अलग-अलग हो सकते हैं।
-  //         महत्वपूर्ण धार्मिक निर्णय से पहले स्थानीय पंचांग से पुष्टि करें।
-  //       </p>
-  //     </div>
-  //   </main>
-  // );
+      <FloatingChat />
+    </>
+  );
 }

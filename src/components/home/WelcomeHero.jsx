@@ -59,36 +59,34 @@ export default function WelcomeHero({ citySelect }) {
 
 
       {/* Top Bar: Date Left + Location Right */}
-    
-    <div className="absolute left-3 right-3 top-4 z-10 flex items-center justify-between gap-2 sm:left-6 sm:right-6 sm:top-6">
 
-  {/* Live Date and Time - Left */}
-  <div className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-white/30 bg-[#fffaf0]/95 px-2 py-1.5 text-[#68402d] shadow-md backdrop-blur-md sm:gap-2 sm:px-2.5 sm:py-2">
-    <div className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#fff0d8] text-[#d95718] sm:size-7">
-      <CalendarDays size={12} className="sm:size-[14px]" />
-    </div>
+      <div className="absolute left-3 right-3 top-4 z-10 flex items-center justify-between gap-2 sm:left-6 sm:right-6 sm:top-6">
 
-    <div className="min-w-0">
-      <p className="whitespace-nowrap text-[8px] font-semibold leading-tight sm:text-[10px]">
-        {dateTime?.date || "Loading date..."}
-      </p>
+        {/* Live Date and Time - Left */}
+        <div className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-white/30 bg-[#fffaf0]/95 px-2 py-1.5 text-[#68402d] shadow-md backdrop-blur-md sm:gap-2 sm:px-2.5 sm:py-2">
+          <div className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#fff0d8] text-[#d95718] sm:size-7">
+            <CalendarDays size={12} className="sm:size-[14px]" />
+          </div>
 
-      <p className="mt-0.5 flex items-center gap-1 whitespace-nowrap text-[8px] font-medium 
+          <div className="min-w-0">
+            <p className="whitespace-nowrap text-[8px] font-semibold leading-tight sm:text-[10px]">
+              {dateTime?.date || "Loading date..."}
+            </p>
+
+            <p className="mt-0.5 flex items-center gap-1 whitespace-nowrap text-[8px] font-medium 
       leading-tight text-[#b96b3d] sm:text-[10px]">
-        <span className="size-1 animate-pulse rounded-full bg-green-500 sm:size-1.5" />
-        {dateTime?.time || "--:--:--"}
-      </p>
-    </div>
-  </div>
+              <span className="size-1 animate-pulse rounded-full bg-green-500 sm:size-1.5" />
+              {dateTime?.time || "--:--:--"}
+            </p>
+          </div>
+        </div>
 
-  {/* Location - Right */}
-  <div className="w-auto max-w-[42%] shrink overflow-hidden [&>*]:!max-w-full">
-    {citySelect}
-  </div>
+        {/* Location - Right */}
+        <div className="w-auto max-w-[42%] shrink overflow-hidden [&>*]:!max-w-full">
+          {citySelect}
+        </div>
 
-</div>
-
-
+      </div>
       {/* Hero Content */}
       <div className="relative z-10 max-w-2xl text-white">
 

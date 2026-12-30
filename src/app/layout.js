@@ -56,13 +56,8 @@ export default function RootLayout({ children }) {
           >
             <Navbar />
           </Suspense>
-
           <main className="w-full">
-            <Suspense
-              fallback={
-                <div className="min-h-[50vh] bg-background" />
-              }
-            >
+            <Suspense fallback={<div className="min-h-[50vh] bg-background" />} >
               {children}
             </Suspense>
           </main>

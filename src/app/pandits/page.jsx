@@ -25,6 +25,7 @@ import {
     getPublicPanditServices,
     submitBooking,
 } from "@/services/bookingService";
+import PanditAvatar from "@/components/PanditAvatar";
 
 const TODAY = new Date().toISOString().split("T")[0];
 
@@ -214,7 +215,6 @@ export default function PanditsPage() {
     };
 
 
-
     // const openPanditServices = async (pandit) => {
     //     if (authLoading) return;
 
@@ -261,6 +261,8 @@ export default function PanditsPage() {
     //         setServicesLoading(false);
     //     }
     // };
+
+
 
     const closeBooking = () => {
         if (bookingLoading) return;
@@ -588,21 +590,12 @@ export default function PanditsPage() {
                                     className="overflow-hidden rounded-2xl border border-[#eadfd4] bg-white shadow-[0_3px_14px_rgba(76,48,30,0.04)] transition hover:-translate-y-1 hover:shadow-lg"
                                 >
                                     <div className="flex items-center gap-4 p-5">
-                                        <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#fff0e4]">
-                                            {pandit.profile_image ? (
-                                                <img
-                                                    src={pandit.profile_image}
-                                                    alt={name}
-                                                    className="h-full w-full object-cover"
-                                                />
-                                            ) : (
-                                                <UserRound
-                                                    size={34}
-                                                    className="text-[#a66a48]"
-                                                />
-                                            )}
-                                        </div>
 
+                                        <PanditAvatar
+                                            image={pandit.profile_image}
+                                            name={name}
+                                        />
+                                        
                                         <div className="min-w-0">
                                             <h3 className="truncate text-lg font-bold text-[#573323]">
                                                 {name}
@@ -681,11 +674,6 @@ export default function PanditsPage() {
                                                 <ArrowRight size={16} />
                                             </button>
                                         </div>
-
-
-
-
-
                                     </div>
                                 </article>
                             );

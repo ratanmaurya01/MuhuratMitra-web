@@ -292,7 +292,6 @@ export default function RegisterPage() {
 
                     <div className="rounded-xl border border-border p-4 transition peer-checked:border-primary peer-checked:bg-primary/5">
                       <User className="mb-2 text-primary" size={22} />
-
                       <p className="font-semibold text-sm">
                         Devotee
                       </p>
@@ -311,21 +310,20 @@ export default function RegisterPage() {
                       className="peer sr-only"
                     />
 
-                    <div className="rounded-xl border border-border p-4 transition peer-checked:border-primary peer-checked:bg-primary/5">
-                      <Sparkles className="mb-2 text-primary" size={22} />
 
+ <div className="rounded-xl border border-border p-4 transition peer-checked:border-primary peer-checked:bg-primary/5">
+                      <User className="mb-2 text-primary" size={22} />
                       <p className="font-semibold text-sm">
                         Pandit
                       </p>
 
                       <p className="mt-1 text-xs text-muted-foreground">
-                        Offer services & manage bookings
+                        Offer, services & bookings
                       </p>
                     </div>
                   </label>
                 </div>
               </div>
-
 
               <FormField
                 label="Full Name"

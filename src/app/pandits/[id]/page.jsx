@@ -23,6 +23,7 @@ import {
     RatingBreakdown,
     RatingStars,
 } from "@/components/pandit/PanditProfile";
+import PanditAvatar from "@/components/PanditAvatar";
 
 export default function PanditProfilePage() {
     const params = useParams();
@@ -41,9 +42,7 @@ export default function PanditProfilePage() {
                 setLoading(true);
                 setError("");
                 const response = await getPanditById(params.id);
-
                 console.log("Rest", response);
-
                 const profile =
                     response?.data?.data ||
                     response?.data ||
@@ -184,7 +183,13 @@ export default function PanditProfilePage() {
                     <section className="rounded-[30px] border border-[#e6ddca] bg-white p-5 shadow-[0_3px_12px_rgba(74,45,25,0.06)] sm:p-8">
                         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
                             {/* Avatar */}
-                            <div className="flex size-32 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-[#f8ead9] bg-[#f8ead9]">
+
+                            <PanditAvatar
+                                image={image}
+                                name={name}
+                            />
+
+                            {/* <div className="flex size-32 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-[#f8ead9] bg-[#f8ead9]">
                                 {image ? (
                                     <img
                                         src={image}
@@ -192,9 +197,12 @@ export default function PanditProfilePage() {
                                         className="h-full w-full object-cover"
                                     />
                                 ) : (
-                                    <UserRound size={55} className="text-[#8b2929]" />
+                                    <span className="font-serif text-5xl font-bold uppercase text-[#8b2929]">
+                                        {name?.trim()?.charAt(0) || "P"}
+                                    </span>
                                 )}
-                            </div>
+                            </div> */}
+
 
                             {/* Details */}
                             <div className="min-w-0 flex-1">

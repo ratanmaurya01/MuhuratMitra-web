@@ -10,6 +10,7 @@ import HoroscopeSection from "@/components/home/HoroscopeSection";
 import UpcomingEvents from "@/components/home/UpcomingEvents";
 import FloatingChat from "@/components/chat/FloatingChat";
 import FirstBookingOffer from "@/components/home/FirstBookingOffer";
+import VisitorStats from "@/components/home/VisitorStats";
 
 export default async function HomePage() {
   const [panchangResult, festivalsResult] = await Promise.allSettled([
@@ -32,12 +33,15 @@ export default async function HomePage() {
     <>
       <main className="min-h-screen bg-[#FFFCF5] text-[#3F211B]">
         <div className="mx-auto w-full max-w-[1440px] space-y-10 px-4 py-5 sm:space-y-12 sm:px-6 sm:py-8 lg:px-10">
+       
           <WelcomeHero
             citySelect={
               <CitySelect initialCity={panchang?.city || "Jaipur"} />
             }
           />
 
+    
+    
           <FirstBookingOffer />
 
           <QuickActions />

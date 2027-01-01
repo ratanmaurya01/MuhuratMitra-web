@@ -99,11 +99,9 @@ export default function Page() {
     }
 
 
-      const referralLink = user?.referralCode
-            ? `${window.location.origin}/register?ref=${encodeURIComponent(user.referralCode)}`
-            : "";
-
-            
+    const referralLink = user?.referralCode
+        ? `${window.location.origin}/register?ref=${encodeURIComponent(user.referralCode)}`
+        : "";
 
     // Logged-in user
     const handleWhatsAppShare = () => {
@@ -113,7 +111,6 @@ export default function Page() {
             return;
         }
 
-      
         const message = `🙏 Join MuhuratMitra!
 
 Find daily Panchang, auspicious Muhurat and trusted Pandits.
@@ -127,10 +124,8 @@ ${referralLink}`;
         );
     };
 
-
     const handleCopyReferralLink = async () => {
         if (!referralLink) return;
-
         try {
             await navigator.clipboard.writeText(referralLink);
             toast.success("Referral link copied!");
@@ -138,7 +133,6 @@ ${referralLink}`;
             toast.error("Unable to copy referral link.");
         }
     };
-
 
 
     return (
@@ -174,27 +168,7 @@ ${referralLink}`;
                         </button>
                     </div>
                 </section>
-
-                {/* Stats */}
-                <section className="grid gap-4 sm:grid-cols-3">
-                    {[
-                        { label: "Total Referrals", value: "—", icon: Users },
-                        { label: "Successful Referrals", value: "—", icon: Trophy },
-                        { label: "Total Rewards", value: "—", icon: Wallet },
-                    ].map((item) => (
-                        <div
-                            key={item.label}
-                            className="rounded-2xl border border-[#F0E2D3] bg-white p-6 shadow-sm"
-                        >
-                            <div className="flex justify-between">
-                                <p className="text-sm text-[#92766A]">{item.label}</p>
-                                <item.icon size={22} className="text-[#B66B35]" />
-                            </div>
-                            <h2 className="mt-4 text-3xl font-bold">{item.value}</h2>
-                        </div>
-                    ))}
-                </section>
-
+                
                 {/* Referral Code */}
                 <section className="rounded-3xl border border-[#F0E2D3] bg-white p-6 sm:p-8">
                     <div className="flex items-center gap-3">

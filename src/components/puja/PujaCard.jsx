@@ -6,9 +6,7 @@ import {
     Flower2,
 } from "lucide-react";
 
-
 export default function PujaCard({ puja }) {
-
     const image =
         puja.image ||
         puja.imageUrl ||
@@ -42,7 +40,6 @@ export default function PujaCard({ puja }) {
                 className="group block h-full overflow-hidden rounded-[28px] border border-[#e8ddce] bg-white shadow-[0_3px_8px_rgba(76,48,30,0.10)] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
             >
                 {/* Puja Image */}
-
 
                 {/* Puja Image */}
                 <div className="relative h-[190px] w-full overflow-hidden bg-[#f4e8d5] sm:h-[210px]">

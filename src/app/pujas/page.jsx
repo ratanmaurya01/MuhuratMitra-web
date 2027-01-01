@@ -53,14 +53,12 @@ export default function PujasPage() {
 
   const filteredPujas = useMemo(() => {
     if (activeCategory === "All Pujas") return pujas;
-
     return pujas.filter((puja) => {
       const category = (
         puja.categoryName ||
         puja.category ||
         ""
       ).toLowerCase();
-
       return category === activeCategory.toLowerCase();
     });
   }, [pujas, activeCategory]);
